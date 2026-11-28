@@ -14,13 +14,25 @@ Finish issue 01 before you open issue 04. Finish issue 03 before you open issue 
 | The agent returns a ranked cause list | [04-the-agent-returns-a-ranked-cause-list.md](issues/04-the-agent-returns-a-ranked-cause-list.md) |
 | The score shows whether the true cause is at the top | [05-the-score-shows-whether-the-true-cause-is-at-the-top.md](issues/05-the-score-shows-whether-the-true-cause-is-at-the-top.md) |
 
-Design files live in `design/`. Tech notes live in `tech-notes/`. Open follow-ups live in [`tech-debt/`](tech-debt/README.md).
+Design files live in `design/`. Issue **03** designs use `03-NN-…` order:
+
+| File | Role |
+|---|---|
+| [03-01-solved-case-table-design-draft.md](design/03-01-solved-case-table-design-draft.md) | Solved-case / spike-try tables |
+| [03-02-line-humidity-log-design-draft.md](design/03-02-line-humidity-log-design-draft.md) | Humidity consumer (CASE pointer) |
+| [03-03-probe-pin-icing-mock-design-draft.md](design/03-03-probe-pin-icing-mock-design-draft.md) | Probe / pin icing mock |
+| [03-04-mock-probe-pin-rusting-design-draft.md](design/03-04-mock-probe-pin-rusting-design-draft.md) | Probe / pin rusting mock |
+
+Tech notes live in `tech-notes/`. Open follow-ups live in [`tech-debt/`](tech-debt/README.md).
 
 | Tech note | File |
 |---|---|
 | The stored spike waits | [01-the-stored-spike-waits.md](tech-notes/01-the-stored-spike-waits.md) |
 | MySQL in Docker for store tests | [02-mysql-in-docker-for-store-tests.md](tech-notes/02-mysql-in-docker-for-store-tests.md) |
 | DB lock: same process vs two instances | [06-db-lock-same-process-vs-two-instances.md](tech-notes/06-db-lock-same-process-vs-two-instances.md) |
+| Cite or drop the model reply | [07-cite-or-drop-model-reply.md](tech-notes/07-cite-or-drop-model-reply.md) |
+| Service owns the query | [08-service-owns-the-query.md](tech-notes/08-service-owns-the-query.md) |
+| System feeds facts; model ranks | [09-system-feeds-all-facts-model-ranks-no-LLM-decide-query-to-get-data.md](tech-notes/09-system-feeds-all-facts-model-ranks-no-LLM-decide-query-to-get-data.md) |
 
 | Tech debt | File |
 |---|---|
