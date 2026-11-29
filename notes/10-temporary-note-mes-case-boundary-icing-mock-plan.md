@@ -30,7 +30,7 @@
 4. MES `manufacturing_result` field list = CASE `spike_failed_result` in the store contract, **without** `spike_id`.
 5. Seed method: **direct create** of designed rows (not flood-then-alter).
 6. Icing mock event days: **2026-06-01**, **2026-06-11**, **2026-06-21**, **2026-06-29**. Fail / phenomena keys: **`switch-open`** / **`switch-close`**.
-7. case-api V4/V5/V6 humidity + `mes_result_mock` = **lab shortcut only**. Drop/replace in the **same cleanup PR** once a-mes DDL + seed exist (**D3**).
+7. case-api V4/V5 humidity + `mes_result_mock` (icing) and V6 rusting seed = **lab shortcut only**. Drop/replace in the **same cleanup PR** once a-mes DDL + seed exist (**D3**).
 
 ## Target end state
 
@@ -57,7 +57,7 @@ CASE **reads** MES. CASE **copies** failed manufacturing results into `spike_fai
 - Do **not** create these as CASE product tables.
 - Do **not** open a second humidity / result database for this cut.
 
-### 3. Seed the icing events (lab today in case-api V5+V6; later a-mes)
+### 3. Seed the icing events (lab today in case-api V5; later a-mes)
 
 **Event days:** 2026-06-01, 2026-06-11, 2026-06-21, 2026-06-29 (**four** days). Same design `03-03` clock each day. Fail keys / phenomena: **`switch-open`** / **`switch-close`**.
 
@@ -76,7 +76,7 @@ Every manufacturing row uses the full MES column list (`op_code`, `rack_id`, `fa
 - Per event day: 1 `spike` + copy **90** fails into `spike_failed_result` (add `spike_id`).
 - Per event day: 4 `solved_case` on the three Cold EOL Testers (2 replace bent probe / 2 clean probe head; phenomena mix `switch-open` / `switch-close`).
 - Do **not** rely on `POST /apis/spikes` for this icing mock.
-- Remove CASE ownership of humidity / `mes_result_mock` in the **same cleanup PR** as a-mes DDL + seed (D3 — drop/replace V4/V5/V6 MES stand-ins; do not park).
+- Remove CASE ownership of humidity / `mes_result_mock` in the **same cleanup PR** as a-mes DDL + seed (D3 — drop/replace V4/V5 MES stand-ins; do not park).
 
 ### 5. Read path (thin)
 
@@ -85,7 +85,7 @@ Every manufacturing row uses the full MES column list (`op_code`, `rack_id`, `fa
 
 ### 6. Prove with counts
 
-After seed/migrate (lab V5+V6):
+After seed/migrate (lab V5 icing; V6 rusting separate):
 
 | Scope | RH | PASS | FAIL / `spike_failed_result` | `solved_case` (icing) | spikes |
 |---|---|---|---|---|---|
