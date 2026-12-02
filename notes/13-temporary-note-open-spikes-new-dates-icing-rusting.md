@@ -4,8 +4,8 @@
 **Project:** C.A.S.E. — Scored EOL cause list  
 **Date:** 2026-11-30  
 **For:** Jonathan + Elon + Kai  
-**Status:** Agreements locked in design. **No V9 SQL yet.**  
-**Delete when:** V9 in, dirty-check green, issues 03 / 05 updated if needed.
+**Status:** Design locked. **V9 SQL written** (Java entity cut still separate).  
+**Delete when:** V9 applied, dirty-check green, issues 03 / 05 updated if needed.
 
 **Design SoT (read this first):** [03-06](../projects/scored-eol-cause-list/design/03-06-mock-open-spikes-icing-rusting-new-dates-design-draft.md) · link columns [03-01](../projects/scored-eol-cause-list/design/03-01-solved-case-table-design-draft.md)  
 **Pack A:** [12](12-temporary-note-cross-station-cite-cold11-plan.md) · [03-05](../projects/scored-eol-cause-list/design/03-05-mock-cross-station-cite-cold11-design-draft.md)  
@@ -35,10 +35,11 @@ Full axioms, prove table, migrate steps: **03-06**.
 ```text
 1  Design 03-06 / 03-01 locked — done
 2  V8 Pack A WO rename — written (separate file)
-3  One PR: V9 SQL + SpikeEntity.status (+ SolvedCaseEntity.spike_id) + dirty-check
-4  Dirty-check vs 03-06 Prove
-5  Issues 03 / 05 if needed
-6  Delete this note
+3  V9 SQL + dirty-check-v9.sql — written
+4  Java: SpikeEntity.status + store sets open; SolvedCaseEntity.spike_id — written
+5  Apply Flyway V9 · dirty-check vs 03-06 Prove
+6  Issues 03 / 05 if needed
+7  Delete this note
 ```
 
 ---

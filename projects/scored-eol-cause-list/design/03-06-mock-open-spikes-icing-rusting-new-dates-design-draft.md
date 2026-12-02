@@ -136,10 +136,9 @@ Agent score input = spikes with `status = open` only (**exactly 3** after this p
 | Icing `spike` | **Split** each event day → COLD-1 / COLD-2 / COLD-3 · `status = solved` · then **DELETE** old day-spike |
 | Icing `spike_failed_result` | **UPDATE** by `station_id` onto the matching station spike **before** DELETE |
 | Rusting `spike` | **Keep 4** · `status = solved` |
-| Rusting fails | KEEP |
 | Icing `solved_case` | KEEP all **4**/day · **rewrite** Cold-1 cites to `EOL-COLD-1-FIX` (drop `…FIX-A` / `…FIX-B`) · set `spike_id` by **`fixture_id` + icing `fixed_at`**: both Cold-1 rows→COLD-1; `EOL-COLD-2-FIX`→COLD-2; `EOL-COLD-3-FIX`→COLD-3 |
-| Rusting fails + `solved_case` | KEEP · **rewrite** Cold event `FIXTURE-COLD-RUST-01` → `EOL-COLD-1-FIX` (same fixture as icing) · set `spike_id` by **`fixture_id` + rusting `fixed_at`** |
-| MES humidity / `mes_result_mock` | KEEP |
+| Rusting fails + `solved_case` + Cold MES | KEEP · **rewrite** Cold `FIXTURE-COLD-RUST-01` → `EOL-COLD-1-FIX` on `mes_result_mock` / `spike_failed_result` / `solved_case` · set `spike_id` by **`fixture_id` + rusting `fixed_at`** |
+| MES humidity / other `mes_result_mock` | KEEP |
 | V2 paper `solved_case` | KEEP · `spike_id` NULL |
 
 ### Add (open)
@@ -158,11 +157,11 @@ Agent score input = spikes with `status = open` only (**exactly 3** after this p
 | Cut | Owns |
 |---|---|
 | **V8** | Pack A WO rename only. Need **not** be applied before writing V9. |
-| **V9 (one PR)** | Flyway + **Java** (`SpikeEntity.status`, store sets `open`; `SolvedCaseEntity.spike_id` if app touches it) + dirty-check · includes Cold rusting fixture merge → `EOL-COLD-1-FIX` |
+| **V9 SQL** | Flyway + dirty-check · Cold rusting fixture merge → `EOL-COLD-1-FIX` |
+| **Java** | `SpikeEntity.status` (store sets `open`) · `SpikeResponse.status` · `SolvedCaseEntity.spike_id` (nullable; paper import stays NULL) |
 
 Do not edit applied V5–V8 bodies. Do not merge V8 into V9.  
-Do **not** copy `EOL-COLD-1-FIX-A` / `…-FIX-B` into new SQL — UPDATE existing rows to `EOL-COLD-1-FIX`.  
-One cut so dirty-check and Spring store both prove green.
+Do **not** copy `EOL-COLD-1-FIX-A` / `…-FIX-B` into new SQL — UPDATE existing rows to `EOL-COLD-1-FIX`.
 
 | Order | What |
 |---|---|
