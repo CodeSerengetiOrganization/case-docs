@@ -4,17 +4,30 @@ Issue: [03-prepare-the-lookup-data.md](../issues/03-prepare-the-lookup-data.md)
 
 **Status:** Draft. This file is not a migration. It does not freeze SQL types. A pull request must not create these tables from this draft alone.
 
-This draft is two table structures. `solved_case` is closed plant memory. `spike_try` is one try on an open spike. It is not the rule table. It is not the maintenance log. It is not a pack.
+This draft is two table structures. `solved_case` is closed plant memory (root cause + fixed measures). `spike_try` is one try on an open spike. It is not the rule table. It is not the maintenance log. It is not a pack.
+
+**Meanings (locked):**
+
+| Word | Meaning |
+|---|---|
+| **spike** | “Here is the issue” — case identity + fail bundle + lifecycle (`status`: `open` \| `solved`) |
+| **solved_case** | “Problem solved” — confirmed root cause + actions taken (+ cite text) |
+| **Link** | `solved_case.spike_id` → `spike.id` when that report belongs to that spike (**Option A**). **Nullable** for pre-CASE paper import. **1 spike → N `solved_case`** allowed. Do not store a solved-case list on `spike`. |
 
 A pack inserts rows into these structures for one false-alarm pattern. The import example comes from Pack A (cross-station humidity). The pack story stays in the workshop note [`101-seed-packs-for-false-alarm-patterns.md`](../../../../project-vector/notes/casepath/101-seed-packs-for-false-alarm-patterns.md). The spike-try example is one spike with two confirmed causes.
+
+Open-spike lab plan: [03-06](03-06-mock-open-spikes-icing-rusting-new-dates-design-draft.md) · [notes/13](../../../notes/13-temporary-note-open-spikes-new-dates-icing-rusting.md).  
+Tech debt (fold `spike_id` / V8–V9 into V5/V6 on truncate): [04](../tech-debt/04-fold-v8-v9-schema-into-v5-v6-mock-seed.md).
 
 ## Two writes
 
 This file uses two names for two writes into the database.
 
-**Import data.** CASE writes an old field-engineer report into the `solved_case` table. The report was written before CASE, on paper or as an electronic report. An empty field does not stop this write. CASE keeps the empty value. CASE does not invent a value to fill a null or an empty value.
+**Import data.** CASE writes an old field-engineer report into the `solved_case` table. The report was written before CASE, on paper or as an electronic report. An empty field does not stop this write. CASE keeps the empty value. CASE does not invent a value to fill a null or an empty value. **`spike_id` stays NULL** — there was no CASE spike.
 
-**Spike try.** CASE and the field engineer write one row into `spike_try` while the spike is open. The agent suggests the checks. The engineer does a physical check, then marks the root cause and the false alarm. CASE stores both marks. This write is not import data. A null or an empty value rejects this write.
+**Live close (after CASE).** Engineers may write **one or more** `solved_case` rows with **`spike_id` set** (several fix actions on one EOL case). Case done = set **`spike.status = solved`**. Score only spikes with `status = open`. Cite = `solved_case` rows (linked or import).
+
+**Spike try.** CASE and the field engineer write one row into `spike_try` while the spike is open. The agent suggests the checks. The engineer does a physical check, then marks the root cause and the false alarm. CASE stores both marks. This write is not import data. A null or an empty value rejects this write. The try that sets `false_alarm = stopped` is the close signal; CASE then persists `solved_case` + `spike.status = solved` as above.
 
 ## Two row types
 
@@ -35,7 +48,9 @@ The agent suggests more than one allowed check. Each suggestion has a probabilit
 
 The same rack, fixture, and nest can test several products. Those products can share one housing and one pin definition. A search on the fixture alone can cite the wrong product. The row stores `product_code` so the search can tell the products apart.
 
-Every old report has no spike row. The report still holds the tracking facts. It holds the rack id, the fixture id, and the nest number. It may hold `product_code`. It holds the phenomena. It holds the confirmed root cause. It holds the fixed measures the field engineer took. It holds the timestamp when those measures were taken.
+A **paper import** old report has no CASE spike. `spike_id` is NULL. The report still holds the tracking facts: rack id, fixture id, nest number, optional `product_code`, phenomena, confirmed root cause, fixed measures, and when those measures were taken.
+
+A **lab or live** fix report that belongs to a CASE spike **must** set `spike_id`. Several reports may share one spike. Case closed is `spike.status = solved`, not “exactly one `solved_case`.”
 
 The report may also name the product. When it does, import data stores `product_code`. When it does not, that field stays empty. A spike try reads `product_code` from the spike. `product_name` is only the label.
 
@@ -69,25 +84,26 @@ The required fields are `spike_id`, `product_code`, `station_id`, `rack_id`, `fi
 
 The spike row may still store a null `nest_number`. CASE must not write that null into the spike try. CASE must not invent the nest. The try stays unwritten until the spike has a value in every required field.
 
-## Old report — `solved_case`
+## Old report / closure — `solved_case`
 
-The field engineer records the phenomena. They retest several DUTs. They write the confirmed root cause and the fixed measures they took. They write the timestamp when those measures were taken. The report does not list each check try. Any column in the table below may be empty. A real import of an old report may store a null or an empty value in a column.
+The field engineer records the phenomena. They retest several DUTs. They write the confirmed root cause and the fixed measures they took. They write the timestamp when those measures were taken. The report does not list each check try. Any column in the table below may be empty on **import**. A real import of an old report may store a null or an empty value in a column.
 
 | Field | What it tracks |
 |---|---|
+| **spike_id** | The spike this fix report belongs to. **NULL** on paper import. **Required (non-null)** when the report is for a live/lab CASE spike. Many rows may share one spike. |
 | product_code | The product on the report. Empty when the report does not name it. |
 | phenomena | What the engineer saw. |
 | root_cause | The cause the engineer confirmed. |
 | fixed_measures | The fixed measures the engineer wrote. These words are not the six checks. |
 | fixed_at | The timestamp when the fixed measures were taken. |
 
-### Example — Pack A import data
+### Example — Pack A import data (no spike)
 
-The id columns in the table below are example words, not plant ids. Pack A uses this full row. Other packs insert different values into the same columns. This Pack A example leaves `product_code` empty.
+The id columns in the table below are example words, not plant ids. This import example leaves `product_code` and `spike_id` empty.
 
-| rack_id | fixture_id | nest_number | product_code | phenomena | root_cause | fixed_measures | fixed_at |
-|---|---|---|---|---|---|---|---|
-| id from the report | id from the report | number from the report | empty | switch-open | pin head rusting | Replace the pin | 2025-07-15 |
+| spike_id | rack_id | fixture_id | nest_number | product_code | phenomena | root_cause | fixed_measures | fixed_at |
+|---|---|---|---|---|---|---|---|---|
+| empty | id from the report | id from the report | number from the report | empty | switch-open | pin head rusting | Replace the pin | 2025-07-15 |
 
 `fixed_at` is a calendar timestamp. This example uses 2025-07-15.
 
@@ -115,6 +131,10 @@ One spike. The engineer does not know both causes at the start. This write is a 
 
 The first row confirms `pin head rusting`. The false alarm is still present. The case stays open. The second row confirms `relay life`. The false alarm stops. That row closes the case. The next spike cites both confirmed causes. A `deny` on `cause_mark` means that cause was absent. The next spike does not cite a denied cause.
 
+## Lab Jun/Jul (V5/V6)
+
+**1 spike per station.** V5 icing today is 1 day-spike for three Colds — V9 **splits** each icing day into **3** spikes (COLD-1/2/3) and moves fails by `station_id`. V9 **backfills** Jun/Jul history to `status = solved`, then tightens the column (`NOT NULL` + `DEFAULT 'open'`). **Option A** link: COLD-1 ← **two** `solved_case` rows, both `EOL-COLD-1-FIX` (replace + clean; same fixture as fails); COLD-2/3 ← one row each. Link icing cites by **`fixture_id` + `fixed_at`**, not rack alone. **Ban** fake `…FIX-A` / `…FIX-B`. Rusting stays 1 spike/event. Details: [03-06](03-06-mock-open-spikes-icing-rusting-new-dates-design-draft.md) · [notes/13](../../../notes/13-temporary-note-open-spikes-new-dates-icing-rusting.md).
+
 ## Out of scope
 
 - The rule table.
@@ -123,5 +143,5 @@ The first row confirms `pin head rusting`. The false alarm is still present. The
 - A DUT serial column on this row.
 - Equipment names on this row.
 - A housing or pin-family id.
-- SQL types and the migration.
-- New columns on `spike` or `spike_failed_result`.
+- SQL types and the migration body (V9 owns `spike.status` + `solved_case.spike_id`).
+- Inventing paper-import `spike_id` values.

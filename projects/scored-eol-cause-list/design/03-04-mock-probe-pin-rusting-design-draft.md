@@ -69,7 +69,7 @@ Work Center `AEL-02`. **Not** Cold-only. Each station type owns **one** switch k
 | Ambient EOL | `EOL-AMB-1` | `switch-open` |
 | Cold EOL | `EOL-COLD-1` | `switch-close` |
 
-Cold uses **`EOL-COLD-1`** / **`EOL-COLD-1-RACK`** so the harder fight shares icing’s Cold rack with a **new** rust fixture (not `EOL-COLD-1-FIX` / `FIX-A` / `FIX-B`).
+Cold uses **`EOL-COLD-1`** / **`EOL-COLD-1-RACK`** / **`EOL-COLD-1-FIX`** — the **same** physical fixture as icing (harder fight = same tool, different `root_cause` / day). V6 still seeds `FIXTURE-COLD-RUST-01`; **V9 rewrites** that twin → `EOL-COLD-1-FIX`. Systematic `BCM-EOL-*` rename → [tech-debt/05](../tech-debt/05-systematic-lab-equipment-id-rename.md).
 
 Humidity sensor: reuse Work Center sensor id `1` on `AEL-02` (RH is Work Center–level, not station-specific).
 
@@ -79,7 +79,7 @@ Humidity sensor: reuse Work Center sensor id `1` on `AEL-02` (RH is Work Center�
 |---|---|---|---|---|---|---|
 | 2026-06-05 | Hot EOL | `switch-tilt` | `EOL-HOT-1` | `EOL-HOT-1-RACK` | `FIXTURE-HOT-RUST-01` | **1** |
 | 2026-06-15 | Ambient EOL | `switch-open` | `EOL-AMB-1` | `EOL-AMB-1-RACK` | `FIXTURE-AMB-RUST-01` | **2** |
-| 2026-06-25 | Cold EOL | `switch-close` | `EOL-COLD-1` | `EOL-COLD-1-RACK` | `FIXTURE-COLD-RUST-01` | **1** |
+| 2026-06-25 | Cold EOL | `switch-close` | `EOL-COLD-1` | `EOL-COLD-1-RACK` | `EOL-COLD-1-FIX` (V6 still has twin `FIXTURE-COLD-RUST-01` → V9 rewrite) | **1** |
 | 2026-07-05 | Hot EOL | `switch-tilt` | `EOL-HOT-1` | `EOL-HOT-1-RACK` | `FIXTURE-HOT-RUST-01` | **1** |
 
 Event 4 reuses Hot’s locked switch and the **same** fixture nest (probe was replaced on 06-05; rust returns on that nest later). Within one event day, do not change `fixture_id` or `nest_number`.
@@ -173,7 +173,7 @@ Do **not** cut fails at noon. Do **not** hold a flat fail rate. Do **not** split
 |---|---|---|---|---|---|---|---|
 | 2026-06-05 | — | Hot EOL | `switch-tilt` | `FIXTURE-HOT-RUST-01` | 1 | 06-06, 06-07 | yes (between 06-01 and 06-11) |
 | 2026-06-15 | +10 | Ambient EOL | `switch-open` | `FIXTURE-AMB-RUST-01` | 2 | 06-16, 06-17 | yes (between 06-11 and 06-21) |
-| 2026-06-25 | +10 | Cold EOL | `switch-close` | `FIXTURE-COLD-RUST-01` | 1 | 06-26, 06-27 | yes (between 06-21 and 06-29) |
+| 2026-06-25 | +10 | Cold EOL | `switch-close` | `EOL-COLD-1-FIX` (V6 twin `FIXTURE-COLD-RUST-01` → V9) | 1 | 06-26, 06-27 | yes (between 06-21 and 06-29) |
 | 2026-07-05 | +10 | Hot EOL | `switch-tilt` | `FIXTURE-HOT-RUST-01` | 1 | 07-06, 07-07 | yes (after last icing 06-29) |
 
 ---

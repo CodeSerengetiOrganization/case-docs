@@ -7,7 +7,7 @@
 **Status:** Draft plan. Not frozen.  
 **Delete when:** these extra mock packs are in the database and the score rules for issues 03 and 05 are written down.
 
-**Related:** icing boundary [10-temporary-note-mes-case-boundary-icing-mock-plan.md](10-temporary-note-mes-case-boundary-icing-mock-plan.md) · design [03-03-probe-pin-icing-mock-design-draft.md](../projects/scored-eol-cause-list/design/03-03-probe-pin-icing-mock-design-draft.md) · Pack A workshop [`101-seed-packs-for-false-alarm-patterns.md`](../../project-vector/notes/casepath/101-seed-packs-for-false-alarm-patterns.md) · tech note [09-system-feeds-all-facts-model-ranks…](../projects/scored-eol-cause-list/tech-notes/09-system-feeds-all-facts-model-ranks-no-LLM-decide-query-to-get-data.md)
+**Related:** icing boundary [10-temporary-note-mes-case-boundary-icing-mock-plan.md](10-temporary-note-mes-case-boundary-icing-mock-plan.md) · design [03-03-probe-pin-icing-mock-design-draft.md](../projects/scored-eol-cause-list/design/03-03-probe-pin-icing-mock-design-draft.md) · Pack A / Cold-11 plan [12-temporary-note-cross-station-cite-cold11-plan.md](12-temporary-note-cross-station-cite-cold11-plan.md) · open spikes new dates [13-temporary-note-open-spikes-new-dates-icing-rusting.md](13-temporary-note-open-spikes-new-dates-icing-rusting.md) · Pack A workshop [`101-seed-packs-for-false-alarm-patterns.md`](../../project-vector/notes/casepath/101-seed-packs-for-false-alarm-patterns.md) · tech note [09-system-feeds-all-facts-model-ranks…](../projects/scored-eol-cause-list/tech-notes/09-system-feeds-all-facts-model-ranks-no-LLM-decide-query-to-get-data.md)
 
 ---
 
@@ -26,7 +26,7 @@ This plan adds a **few different stories** so a wrong pick fails the test. We ar
 | Good | Not the goal |
 |---|---|
 | On a held-out case, the **true** cause is at the top for a clear reason | Thousands of copies of the same icing day |
-| Lookup also has near-misses (rusting, relay, wrong station) | A full copy of every plant archive |
+| Lookup also has near-misses (rusting, relay, cross-station cite) | A full copy of every plant archive |
 | If humidity is missing, the pin/icing path stays off or drops in rank | Perfect humidity readings every two hours forever |
 
 ---
@@ -37,14 +37,14 @@ Do **not** add more icing copies before steps 1–3.
 
 | Step  | What we add                            | What to put in the DB (keep it small)                                                                                                                                                                                                                                                             | What we learn                                                                                                       | How we score it                                                                     |
 | ----- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| **0** | Keep icing as the baseline             | Keep the four June days. When scoring, **hide one full day** from lookup (example: 2026-06-29).                                                                                                                                                                                                   | Loading data + citing icing still works                                                                             | True cause on that day = probe / pin icing                                          |
+| **0** | Keep icing as the baseline             | Keep the four June days as **fixed cites**. Open cases are **unsolved spikes on other dates** — do not recycle a solved icing day as the open case. (Old “hide one day” hold-out = **deleted**.)                                                                                                  | Loading data + citing icing still works                                                                             | Open spike’s true cause = probe / pin icing when that pack says so                  |
 | **1** | **Rusting** (looks like icing, is not) | Design: [03-04-mock-probe-pin-rusting-design-draft.md](../projects/scored-eol-cause-list/design/03-04-mock-probe-pin-rusting-design-draft.md). Same switch fail; **pin head rusting**; replace pin; normal RH 45–55; few RH rows; fewer fails; regular gaps; no same fail for 1–2 days after fix. | Agent must not pick icing when the story is rusting                                                                 | Open case looks like rusting; lookup still has icing                                |
-| **2** | **Wrong station** (Pack A)             | Old report on **EOL-1** (or Hot/Ambient). Today’s fails on **EOL-2** / Cold. Same fail type + high humidity. **No** old report that only mentions EOL-2 + humidity.                                                                                                                               | Search “this station only” finds nothing useful; search “same fail + humidity, any station” finds the other station | The right cite is the **other** station’s old report                                |
+| **2** | **Cross-station cite** (Pack A)        | Locked cut: [12-temporary-note-cross-station-cite-cold11-plan.md](12-temporary-note-cross-station-cite-cold11-plan.md) — open spike on **new** `EOL-COLD-11` (no `solved_case`); high RH; `switch-open` only; cite existing V5 icing on COLD-1/2/3. **No** old report on today’s station. | Search “this station only” finds nothing useful; search “same fail + humidity, any station” finds the other station | The right cite is the **other** station’s old icing report                          |
 | **3** | **Relay**                              | Old report (and optional life/maintenance note): cause **relay life**; same fail type; humidity is **not** the driver (normal or missing).                                                                                                                                                        | Icing and rusting must not win when relay fits                                                                      | True cause = replace the relay board                                                |
 | **4** | **Missing humidity**                   | Today’s fails exist, but **no** Work Center humidity in that time window. Icing and rusting reports still sit in lookup.                                                                                                                                                                          | Pin/humidity path stays off or drops; do not invent “AC/climate”                                                    | Decide the expected answer **before** you seed (unknown, or another allowlist path) |
 | **5** | **Light mess** (only after 1–4 pass)   | See next section                                                                                                                                                                                                                                                                                  | Stops the mock looking too perfect                                                                                  | Run the same score tests again; ranking must still hold                             |
 
-**Why this order:** rusting is the closest fake twin of icing → wrong station teaches the Pack A search lesson → relay is a different fix path → missing humidity is a “should not use climate” check → mess comes last so you are not debugging mess and new packs at the same time.
+**Why this order:** rusting is the closest fake twin of icing → **cross-station cite** teaches the Pack A search lesson (station-only filter misses) → relay is a different fix path → missing humidity is a “should not use climate” check → mess comes last so you are not debugging mess and new packs at the same time.
 
 ---
 
@@ -73,7 +73,7 @@ Do **not** add more icing copies before steps 1–3.
 |---|---|---|
 | Icing (done) | 16 across 4 days | Full day clock is fine for the lab |
 | Rusting | **2–4** | Small: one mild day, or reports + a few fails |
-| Wrong station | **1–2** reports + 1 open spike | Small fail set on “today” station |
+| Cross-station cite | **1–2** reports + 1 open spike | Small fail set on “today” station |
 | Relay | **1–2** reports (+ life note if that table exists) | Small |
 | Missing humidity | **0** new reports required; **1** open case with a humidity gap | Fails with no humidity join |
 
@@ -89,7 +89,7 @@ For each of steps 1–4, freeze one line:
 What today’s case looks like → which cause must be #1 → which old rows may be cited → which causes must not win
 ```
 
-Issue 03 lookup set: everything except what you hold out. For icing you can hold out by **whole event day**. Or hold out by hiding the true old report row(s).
+Issue 03 lookup set: all fixed `solved_case` rows. Open case = unsolved spike on a **new** date — not a recycled solved day.
 
 ---
 
@@ -115,9 +115,9 @@ Issue 03 lookup set: everything except what you hold out. For icing you can hold
 ## Working order (short)
 
 ```text
-0  Keep icing; hide one icing day when scoring
+0  Keep icing as fixed cites; open spikes use other dates
 1  Rusting (mild / normal humidity) — closest fake twin
-2  Wrong station (Pack A)
+2  Cross-station cite (Pack A)
 3  Relay (humidity not the driver)
 4  Missing humidity (should not invent climate)
 5  Light mess only after 1–4 pass the score
@@ -127,6 +127,5 @@ Issue 03 lookup set: everything except what you hold out. For icing you can hold
 
 ## Open for Jonathan
 
-1. Which icing day do we hide first — default **2026-06-29**?  
-2. Rusting before wrong-station, or the other way? (Plan default: rusting first.)  
-3. For relay in this cut: only text on `solved_case`, or also a maintenance / part-life table?
+1. Rusting before cross-station cite, or the other way? (Plan default: rusting first — done.)  
+2. For relay in this cut: only text on `solved_case`, or also a maintenance / part-life table?

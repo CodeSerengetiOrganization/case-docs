@@ -39,3 +39,4 @@ Tech notes live in `tech-notes/`. Open follow-ups live in [`tech-debt/`](tech-de
 | `product_name` MySQL collation | [01-product-name-mysql-collation.md](tech-debt/01-product-name-mysql-collation.md) |
 | `created_at` DATETIME vs Instant / UTC | [02-created-at-datetime-vs-instant-utc.md](tech-debt/02-created-at-datetime-vs-instant-utc.md) |
 | Repeat check scales with spike history | [03-repeat-check-scales-with-spike-history.md](tech-debt/03-repeat-check-scales-with-spike-history.md) |
+| Fold V8/V9 schema into V5/V6 mock seed | [04-fold-v8-v9-schema-into-v5-v6-mock-seed.md](tech-debt/04-fold-v8-v9-schema-into-v5-v6-mock-seed.md) |
