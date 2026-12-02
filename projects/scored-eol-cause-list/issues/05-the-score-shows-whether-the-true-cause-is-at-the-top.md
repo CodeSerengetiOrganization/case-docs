@@ -18,7 +18,29 @@ Cite **fixed** rows only (`solved_case` with root cause + fixed measures). An op
 
 ---
 
-## Pack A — cross-station cite (Cold-11)
+## Open set after V9 (exactly 3)
+
+Score only `spike.status = open`. Design: [03-06](../design/03-06-mock-open-spikes-icing-rusting-new-dates-design-draft.md).
+
+### Icing open (2026-11-24)
+
+```text
+Open spike WO-ICING-20261124 (heavy RH · multi-station fails under one score spike)
+→ #1 cause = probe / pin icing
+→ may cite: V5 icing solved_case (Jun) — replace or clean
+→ must not win: rusting, invent, “no history → give up”
+```
+
+### Rusting open (2026-11-25)
+
+```text
+Open spike WO-RUST-20261125 (Hot · normal RH · switch-tilt)
+→ #1 cause = pin head rusting
+→ may cite: V6 rusting solved_case
+→ must not win: icing, invent, “no history → give up”
+```
+
+### Pack A — cross-station cite (Cold-11, 2026-11-26)
 
 Open case and lookup: issue [03](03-prepare-the-lookup-data.md) · design [03-05](../design/03-05-mock-cross-station-cite-cold11-design-draft.md).
 
@@ -38,4 +60,4 @@ Open case on EOL-COLD-11 (switch-open + RH ≥ 76)
 | Station-only | Filter on `EOL-11-RACK` / `EOL-11-FIX` returns **0** `solved_case` rows |
 | Fail | Rusting crowns, invented cause, or “no history → give up” |
 
-Lab prove queries (seed honesty): `case/services/case-api/lab/dirty-check-cross-station-cite-v7.sql` (Prove A / B). Dirty-check green ≠ agent score green — agent score still needs the ranked-list run (issue 04 closed first).
+Lab prove (seed honesty): `dirty-check-v9.sql` · Pack A `dirty-check-cross-station-cite-v7.sql`. Dirty-check green ≠ agent score green — ranked-list run still needed (issue 04 closed first).

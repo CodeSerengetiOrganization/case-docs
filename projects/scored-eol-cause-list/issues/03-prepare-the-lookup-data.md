@@ -16,9 +16,9 @@ Seed lives in `case-api` Flyway until a-mes owns MES tables. Do not rewrite appl
 
 | Pack | Seed | Role in lookup |
 |---|---|---|
-| Icing | V5 · design [03-03](../design/03-03-probe-pin-icing-mock-design-draft.md) | Fixed cites: `root_cause = probe / pin icing` on COLD-1/2/3 racks |
-| Rusting | V6 · design [03-04](../design/03-04-mock-probe-pin-rusting-design-draft.md) | Fixed cites: `root_cause = pin head rusting` (near-miss vs icing) |
-| Cross-station cite (Pack A) | V7 · design [03-05](../design/03-05-mock-cross-station-cite-cold11-design-draft.md) | **Open case only** — fails + heavy RH on `EOL-COLD-11`; **no** `solved_case` for `EOL-11-RACK` / `EOL-11-FIX` |
+| Icing | V5 + V9 · design [03-03](../design/03-03-probe-pin-icing-mock-design-draft.md) · [03-06](../design/03-06-mock-open-spikes-icing-rusting-new-dates-design-draft.md) | Fixed cites (`solved` station spikes). **Open:** 2026-11-24 |
+| Rusting | V6 + V9 · design [03-04](../design/03-04-mock-probe-pin-rusting-design-draft.md) · [03-06](../design/03-06-mock-open-spikes-icing-rusting-new-dates-design-draft.md) | Fixed cites (near-miss vs icing). **Open:** 2026-11-25 |
+| Cross-station cite (Pack A) | V7/V8 + V9 status · design [03-05](../design/03-05-mock-cross-station-cite-cold11-design-draft.md) | **Open case** 2026-11-26 — fails + heavy RH on `EOL-COLD-11`; **no** `solved_case` for `EOL-11-*` |
 
 ### Pack A open case (the case under test)
 
@@ -33,7 +33,7 @@ Seed lives in `case-api` Flyway until a-mes owns MES tables. Do not rewrite appl
 | `solved_case` for this station | **None** — cite V5 icing on other Cold racks |
 
 Plan: [notes/12-temporary-note-cross-station-cite-cold11-plan.md](../../../notes/12-temporary-note-cross-station-cite-cold11-plan.md).  
-Open-spike cleanup (icing/rusting new dates + drop Jun/Jul spikes): [notes/13-temporary-note-open-spikes-new-dates-icing-rusting.md](../../../notes/13-temporary-note-open-spikes-new-dates-icing-rusting.md).
+Open spikes + link (V9): [notes/13](../../../notes/13-temporary-note-open-spikes-new-dates-icing-rusting.md) · design [03-06](../design/03-06-mock-open-spikes-icing-rusting-new-dates-design-draft.md). **Keep** Jun/Jul history as `solved` (do not drop).
 
 ### Open-spike rule (all packs)
 
