@@ -10,3 +10,4 @@ Decided learning stays in [tech-notes/](../tech-notes/).
 | 03 | [Repeat check scales with spike history](03-repeat-check-scales-with-spike-history.md) | Open |
 | 04 | [Fold V8/V9 schema into V5/V6 mock seed](04-fold-v8-v9-schema-into-v5-v6-mock-seed.md) | Open |
 | 05 | [Systematic lab equipment id rename (`BCM-EOL-*`)](05-systematic-lab-equipment-id-rename.md) | Open |
+| 06 | [Candidate causes from plant experience](06-candidate-causes-from-plant-experience.md) | Open |
