@@ -7,7 +7,7 @@
 
 Do not let the LLM decide whether to fetch humidity (or other plant facts) through tools in this slice. The service builds a **complete, rule-driven packet**. The model ranks causes from that packet.
 
-Related: [08-service-owns-the-query.md](08-service-owns-the-query.md) · [07-cite-or-drop-model-reply.md](07-cite-or-drop-model-reply.md) · humidity consumer [03-02-line-humidity-log-design-draft.md](../design/03-02-line-humidity-log-design-draft.md) · Pack A in [`101-seed-packs-for-false-alarm-patterns.md`](../../../../project-vector/notes/casepath/101-seed-packs-for-false-alarm-patterns.md).
+Related: [08-service-owns-the-query.md](08-service-owns-the-query.md) · [07-cite-or-drop-model-reply.md](07-cite-or-drop-model-reply.md) · humidity consumer [03-02-line-humidity-log-design.md](../design/03-02-line-humidity-log-design.md) · Pack A in [`101-seed-packs-for-false-alarm-patterns.md`](../../../../project-vector/notes/casepath/101-seed-packs-for-false-alarm-patterns.md).
 
 Issue 04 owns the model call. Issue 05 owns the score. This note freezes **who chooses the facts**.
 

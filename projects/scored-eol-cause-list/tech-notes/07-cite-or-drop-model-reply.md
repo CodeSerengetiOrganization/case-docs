@@ -11,7 +11,9 @@ The model has general knowledge. It can invent a check when the store is empty. 
 
 Workshop background: [`07-packet-quality.md`](../../../../project-vector/notes/casepath/07-packet-quality.md) · [`06-plant-memory-and-live-checks.md`](../../../../project-vector/notes/casepath/06-plant-memory-and-live-checks.md) · empty-store pack in [`101-seed-packs-for-false-alarm-patterns.md`](../../../../project-vector/notes/casepath/101-seed-packs-for-false-alarm-patterns.md). Packet load and SQL ownership: [08-service-owns-the-query.md](08-service-owns-the-query.md).
 
-Issue 04 owns the model call. This note freezes how the reply is checked.
+Eng cut **E4** owns the first ship of this wall: [07-the-top-cause-must-cite-packet-evidence.md](../issues/07-the-top-cause-must-cite-packet-evidence.md).  
+Dirty-lab proof (Hard B, no-doc `#1`): [`project-vector` note 20](../../../../project-vector/notes/casepath/20-dirty-lab-rust-heavy-cite-volume.md) · decision [note 21](../../../../project-vector/notes/casepath/21-packet-evidence-only-no-general-knowledge.md).  
+Prompt text is not the wall. Java is the wall. This note freezes how the reply is checked.
 
 ## What the model may return
 

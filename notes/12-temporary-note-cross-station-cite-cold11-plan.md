@@ -8,7 +8,7 @@
 **Delete when:** Jonathan is done with this discussion thread (score line now lives in issues 03 / 05).
 
 **Parent plan:** [11-temporary-note-discrimination-mock-plan.md](11-temporary-note-discrimination-mock-plan.md) step **2** (Cross-station cite / Pack A).  
-**Related:** open-spike plan [13-temporary-note-open-spikes-new-dates-icing-rusting.md](13-temporary-note-open-spikes-new-dates-icing-rusting.md) · design [03-05-mock-cross-station-cite-cold11-design-draft.md](../projects/scored-eol-cause-list/design/03-05-mock-cross-station-cite-cold11-design-draft.md) · icing [03-03-probe-pin-icing-mock-design-draft.md](../projects/scored-eol-cause-list/design/03-03-probe-pin-icing-mock-design-draft.md) · icing seed `case` V5 · rusting seed `case` V6 · Pack A workshop [`101-seed-packs-for-false-alarm-patterns.md`](../../project-vector/notes/casepath/101-seed-packs-for-false-alarm-patterns.md)
+**Related:** open-spike plan [13-temporary-note-open-spikes-new-dates-icing-rusting.md](13-temporary-note-open-spikes-new-dates-icing-rusting.md) · design [03-05-mock-cross-station-cite-cold11-design.md](../projects/scored-eol-cause-list/design/03-05-mock-cross-station-cite-cold11-design.md) · icing [03-03-probe-pin-icing-mock-design.md](../projects/scored-eol-cause-list/design/03-03-probe-pin-icing-mock-design.md) · icing seed `case` V5 · rusting seed `case` V6 · Pack A workshop [`101-seed-packs-for-false-alarm-patterns.md`](../../project-vector/notes/casepath/101-seed-packs-for-false-alarm-patterns.md)
 
 **Renamed from:** Cold-4 draft filename — station id is now `EOL-COLD-11`.
 
@@ -91,7 +91,7 @@ Existing icing stations stay as cite history only: `EOL-COLD-1`, `EOL-COLD-2`, `
 
 | Step                    | Do                                                                                                                                | Do not                                       |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **1. Design draft**     | `design/03-05-mock-cross-station-cite-cold11-design-draft.md` — one page: station, day, RH, fail counts, score line               | Rewrite V5 / V6                              |
+| **1. Design draft**     | `design/03-05-mock-cross-station-cite-cold11-design.md` — one page: station, day, RH, fail counts, score line               | Rewrite V5 / V6                              |
 | **2. Station identity** | Lock COLD-11 ids above                                                                                                            | Reuse COLD-1/2/3 fixtures for the open spike |
 | **3. Open day**         | Locked: **`2026-11-26`**. Far from June icing / July rusting so other packs can use the months in between                         | Another full June icing clock                |
 | **4. Humidity**         | Same Work Center sensor: climb → **heavy (≥76)** before fails → optional step-down                                                | Normal 45–55 on this day                     |

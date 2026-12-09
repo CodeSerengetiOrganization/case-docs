@@ -13,11 +13,11 @@
 
 | Doc | Path |
 |---|---|
-| Icing mock design | [projects/scored-eol-cause-list/design/03-03-probe-pin-icing-mock-design-draft.md](../projects/scored-eol-cause-list/design/03-03-probe-pin-icing-mock-design-draft.md) |
+| Icing mock design | [projects/scored-eol-cause-list/design/03-03-probe-pin-icing-mock-design.md](../projects/scored-eol-cause-list/design/03-03-probe-pin-icing-mock-design.md) |
 | MES SoT (manufacturing_result + humidity) | [`a-mes-docs/.../32-…-sot.md`](../../a-mes-docs/requirements/tech-notes/32-tech-note-manufacturing-result-and-line-humidity-sot.md) |
-| Humidity consumer note (CASE pointer) | [projects/scored-eol-cause-list/design/03-02-line-humidity-log-design-draft.md](../projects/scored-eol-cause-list/design/03-02-line-humidity-log-design-draft.md) |
+| Humidity consumer note (CASE pointer) | [projects/scored-eol-cause-list/design/03-02-line-humidity-log-design.md](../projects/scored-eol-cause-list/design/03-02-line-humidity-log-design.md) |
 | Store contract (CASE copy shape) | [projects/scored-eol-cause-list/design/02-contract-store-the-spike.md](../projects/scored-eol-cause-list/design/02-contract-store-the-spike.md) |
-| Solved-case draft | [projects/scored-eol-cause-list/design/03-01-solved-case-table-design-draft.md](../projects/scored-eol-cause-list/design/03-01-solved-case-table-design-draft.md) |
+| Solved-case draft | [projects/scored-eol-cause-list/design/03-01-solved-case-table-design.md](../projects/scored-eol-cause-list/design/03-01-solved-case-table-design.md) |
 | Issue 03 | [projects/scored-eol-cause-list/issues/03-prepare-the-lookup-data.md](../projects/scored-eol-cause-list/issues/03-prepare-the-lookup-data.md) |
 
 **Out of scope for SoT:** old `mes-db/baseline/01_schema.sql`. New MES lives in **a-mes**.

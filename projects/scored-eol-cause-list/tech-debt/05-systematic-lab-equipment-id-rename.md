@@ -7,7 +7,7 @@
 **Status:** Open — **not** a V9 merge blocker  
 **Close when:** After truncate / rebuild (with [04](04-fold-v8-v9-schema-into-v5-v6-mock-seed.md) or right after), lab `station_id` / `rack_id` / `fixture_id` follow one map; designs + dirty-checks match; no cause words in fixture ids.
 
-Design today: [03-04](../design/03-04-mock-probe-pin-rusting-design-draft.md) · [03-06](../design/03-06-mock-open-spikes-icing-rusting-new-dates-design-draft.md)  
+Design today: [03-04](../design/03-04-mock-probe-pin-rusting-design.md) · [03-06](../design/03-06-mock-open-spikes-icing-rusting-new-dates-design.md)  
 V9 (forward): merge Cold rusting twin id → `EOL-COLD-1-FIX` (same physical fixture as icing). Systematic rename waits here.
 
 ## Debt
@@ -27,8 +27,8 @@ Example direction (not frozen SQL yet):
 | Role | Example id |
 |---|---|
 | Station | `BCM-EOL-1`, `BCM-EOL-2`, … (product + EOL + ordinal) |
-| Rack | `BCM-EOL-1-RACK` |
-| Fixture | `BCM-EOL-1-FIX` (one physical fixture → one id) |
+| Rack | `BCM-EOL-RACK-1`, `BCM-EOL-RACK-2`, … |
+| Fixture | `BCM-EOL-FIX-1`, `BCM-EOL-FIX-2`, … (one physical fixture → one id) |
 
 Zone (Cold / Hot / Ambient) can stay on plant context / op / seed recipe commentary — or a separate attribute later — **not** encoded as a second fixture name for the same tool.
 
