@@ -4,24 +4,35 @@
 
 The GitHub Project holds the status. These files hold the issue, the design, and the tech notes. Equipment words are in [GLOSSARY.md](../../GLOSSARY.md).
 
-Finish issue 01 before you open issue 04. Finish issue 03 before you open issue 04.
+Finish issue 01 before you open model/rank eng cuts. Finish eng **E0** (issue 03) before E2 packet build. Finish **E4** (cite gate) before E6 UI.
 
 | Issue | File |
 |---|---|
 | Learn the model call | [01-learn-the-model-call.md](issues/01-learn-the-model-call.md) |
 | The operator submits the product and the EOL stations | [02-the-operator-submits-the-product-and-the-eol-stations.md](issues/02-the-operator-submits-the-product-and-the-eol-stations.md) |
-| Prepare the lookup data | [03-prepare-the-lookup-data.md](issues/03-prepare-the-lookup-data.md) |
-| The agent returns a ranked cause list | [04-the-agent-returns-a-ranked-cause-list.md](issues/04-the-agent-returns-a-ranked-cause-list.md) |
-| The score shows whether the true cause is at the top | [05-the-score-shows-whether-the-true-cause-is-at-the-top.md](issues/05-the-score-shows-whether-the-true-cause-is-at-the-top.md) |
+| Bring the lookup foundation onto develop from prototype (E0) | [03-bring-the-lookup-foundation-onto-develop-from-prototype.md](issues/03-bring-the-lookup-foundation-onto-develop-from-prototype.md) |
+| CASE rents one model generate call (E1) | [04-case-rents-one-model-generate-call.md](issues/04-case-rents-one-model-generate-call.md) |
+| CASE builds the rank packet from a spike (E2) | [05-case-builds-the-rank-packet-from-a-spike.md](issues/05-case-builds-the-rank-packet-from-a-spike.md) |
+| The API ranks a spike end to end (E3) | [06-the-api-ranks-a-spike-end-to-end.md](issues/06-the-api-ranks-a-spike-end-to-end.md) |
+| The top cause must cite packet evidence (E4) | [07-the-top-cause-must-cite-packet-evidence.md](issues/07-the-top-cause-must-cite-packet-evidence.md) |
+| CASE gathers cites by fail family and station (E5) | [08-case-gathers-cites-by-fail-family-and-station.md](issues/08-case-gathers-cites-by-fail-family-and-station.md) |
+| The operator ranks a spike from the UI (E6) | [09-the-operator-ranks-a-spike-from-the-ui.md](issues/09-the-operator-ranks-a-spike-from-the-ui.md) |
+
+Deprecated (pack / score story — not eng cut SoT): [deprecated-03](issues/deprecated-03-prepare-the-lookup-data-deprecated.md) · [deprecated-04](issues/deprecated-04-the-agent-returns-a-ranked-cause-list.md) · [deprecated-05](issues/deprecated-05-the-score-shows-whether-the-true-cause-is-at-the-top.md).
+
+Eng split draft: [`project-vector` note 22](../../project-vector/notes/casepath/22-temporary-eng-cut-split-from-prototype.md).
 
 Design files live in `design/`. Issue **03** designs use `03-NN-…` order:
 
 | File | Role |
 |---|---|
-| [03-01-solved-case-table-design-draft.md](design/03-01-solved-case-table-design-draft.md) | Solved-case / spike-try tables |
-| [03-02-line-humidity-log-design-draft.md](design/03-02-line-humidity-log-design-draft.md) | Humidity consumer (CASE pointer) |
-| [03-03-probe-pin-icing-mock-design-draft.md](design/03-03-probe-pin-icing-mock-design-draft.md) | Probe / pin icing mock |
-| [03-04-mock-probe-pin-rusting-design-draft.md](design/03-04-mock-probe-pin-rusting-design-draft.md) | Probe / pin rusting mock |
+| [03-01-solved-case-table-design.md](design/03-01-solved-case-table-design.md) | Solved-case / spike-try tables |
+| [03-02-line-humidity-log-design.md](design/03-02-line-humidity-log-design.md) | Humidity consumer + lab stand-in (CASE reads; MES SoT elsewhere) |
+| [03-03-probe-pin-icing-mock-design.md](design/03-03-probe-pin-icing-mock-design.md) | Probe / pin icing mock |
+| [03-04-mock-probe-pin-rusting-design.md](design/03-04-mock-probe-pin-rusting-design.md) | Probe / pin rusting mock |
+| [03-05-mock-cross-station-cite-cold11-design.md](design/03-05-mock-cross-station-cite-cold11-design.md) | Cross-station Pack A |
+| [03-06-mock-open-spikes-icing-rusting-new-dates-design.md](design/03-06-mock-open-spikes-icing-rusting-new-dates-design.md) | Open spikes re-date |
+| [03-07-eng-packet-bound-seed-naming.md](design/03-07-eng-packet-bound-seed-naming.md) | Eng name scrub (no answer-cue ids) |
 
 Tech notes live in `tech-notes/`. Open follow-ups live in [`tech-debt/`](tech-debt/README.md).
 

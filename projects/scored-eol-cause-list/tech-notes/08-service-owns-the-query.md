@@ -45,7 +45,7 @@ A person writes or retires a rule. The service turns that rule into a controlled
 
 For the empty-store pack:
 
-1. Create the new solved-case table(s) at minimum. Create rule and maintenance log tables when that pack needs them, or leave those query paths empty. Column draft: [03-01-solved-case-table-design-draft.md](../design/03-01-solved-case-table-design-draft.md).
+1. Create the new solved-case table(s) at minimum. Create rule and maintenance log tables when that pack needs them, or leave those query paths empty. Column draft: [03-01-solved-case-table-design.md](../design/03-01-solved-case-table-design.md).
 2. Put no seed rows in those tables for this pack. Schema exists. Data stays empty.
 3. Load the packet. Gate on **any** citable row, not solved case alone.
 4. If zero citable rows → skip the model call → UI shows unknown → senior field engineer takes the case.

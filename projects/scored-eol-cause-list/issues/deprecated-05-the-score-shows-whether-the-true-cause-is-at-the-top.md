@@ -20,7 +20,7 @@ Cite **fixed** rows only (`solved_case` with root cause + fixed measures). An op
 
 ## Open set after V9 (exactly 3)
 
-Score only `spike.status = open`. Design: [03-06](../design/03-06-mock-open-spikes-icing-rusting-new-dates-design-draft.md).
+Score only `spike.status = open`. Design: [03-06](../design/03-06-mock-open-spikes-icing-rusting-new-dates-design.md).
 
 ### Icing open (2026-11-24)
 
@@ -42,7 +42,7 @@ Open spike WO-RUST-20261125 (Hot · normal RH · switch-tilt)
 
 ### Pack A — cross-station cite (Cold-11, 2026-11-26)
 
-Open case and lookup: issue [03](03-prepare-the-lookup-data.md) · design [03-05](../design/03-05-mock-cross-station-cite-cold11-design-draft.md).
+Open case and lookup: issue [03](03-prepare-the-lookup-data.md) · design [03-05](../design/03-05-mock-cross-station-cite-cold11-design.md).
 
 ```text
 Open case on EOL-COLD-11 (switch-open + RH ≥ 76)

@@ -7,7 +7,7 @@
 **Status:** Open — not a merge blocker for Pack A (V7/V8) or open-spike lab (V9)  
 **Close when:** After a full DB truncate (or rebuild), V5 and/or V6 create the final schema + mock once; alter-only V8/V9 steps are gone or no-ops; dirty-check still green.
 
-Design: [03-01-solved-case-table-design-draft.md](../design/03-01-solved-case-table-design-draft.md) · [03-06](../design/03-06-mock-open-spikes-icing-rusting-new-dates-design-draft.md)  
+Design: [03-01-solved-case-table-design.md](../design/03-01-solved-case-table-design.md) · [03-06](../design/03-06-mock-open-spikes-icing-rusting-new-dates-design.md)  
 Working note: [13-temporary-note-open-spikes-new-dates-icing-rusting.md](../../../notes/13-temporary-note-open-spikes-new-dates-icing-rusting.md)
 
 ## Debt
@@ -49,7 +49,7 @@ That path is fine while a live lab DB already ran older versions. It is **not** 
 - NULL on paper / pre-CASE import.
 - Case done = `spike.status = solved`. Score open = `status = open`. Cite = `solved_case` rows.
 
-**Source of truth today:** [03-01](../design/03-01-solved-case-table-design-draft.md) (draft updated 2026-11-30).
+**Source of truth today:** [03-01](../design/03-01-solved-case-table-design.md) (draft updated 2026-11-30).
 
 **Pay with item 1:** when V5/V6 are rewritten for truncate day, `spike_id` (and `spike.status`) must appear on **CREATE**, not only as a V9 ALTER. Until then, V9 may ADD COLUMN for forward labs.
 
@@ -67,5 +67,5 @@ That path is fine while a live lab DB already ran older versions. It is **not** 
 ## Links
 
 - V8: `case/services/case-api/src/main/resources/db/migration/V8__rename_pack_a_wo_cross_station.sql`
-- Pack A design: [03-05](../design/03-05-mock-cross-station-cite-cold11-design-draft.md)
+- Pack A design: [03-05](../design/03-05-mock-cross-station-cite-cold11-design.md)
 - Issues: [03](../issues/03-prepare-the-lookup-data.md) · [05](../issues/05-the-score-shows-whether-the-true-cause-is-at-the-top.md)
