@@ -12,3 +12,4 @@ Decided learning stays in [tech-notes/](../tech-notes/).
 | 05 | [Systematic lab equipment id rename (`BCM-EOL-*`)](05-systematic-lab-equipment-id-rename.md) | Open |
 | 06 | [Candidate causes from plant experience](06-candidate-causes-from-plant-experience.md) | Open |
 | 07 | [Replace lab humidity stand-in with mes-api](07-replace-lab-humidity-stand-in-with-mes-api.md) | Open — after MES deferred humidity ticket |
+| 08 | [Plant id scrub for the model, remap for the UI](08-plant-id-scrub-for-model-remap-for-ui.md) | Open — Option B locked; not an E2 blocker |

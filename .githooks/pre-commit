@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# STE80 gate: fail commit if staged markdown fails VECTOR ste80-check.py
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+# SoT script lives in project-vector. Override with STE80_CHECK_PY if needed.
+if [[ -n "${STE80_CHECK_PY:-}" ]]; then
+  CHECKER="${STE80_CHECK_PY}"
+else
+  CHECKER="$(cd "${REPO_ROOT}/../project-vector/scripts" 2>/dev/null && pwd)/ste80-check.py"
+fi
+
+if [[ ! -f "${CHECKER}" ]]; then
+  echo "ste80 pre-commit: missing checker at ${CHECKER}" >&2
+  echo "Set STE80_CHECK_PY to the ste80-check.py path, or keep case-docs next to project-vector." >&2
+  exit 1
+fi
+
+mapfile -t files < <(
+  git diff --cached --name-only --diff-filter=ACM \
+    | grep -E '\.md$' \
+    | grep -v '/testdata/' \
+    | grep -v -- '-bad-sample\.md$' \
+    || true
+)
+
+if [[ ${#files[@]} -eq 0 ]]; then
+  exit 0
+fi
+
+abs_files=()
+for f in "${files[@]}"; do
+  abs_files+=("${REPO_ROOT}/${f}")
+done
+
+echo "ste80 pre-commit: checking ${#abs_files[@]} markdown file(s)…"
+python3 "${CHECKER}" "${abs_files[@]}"
