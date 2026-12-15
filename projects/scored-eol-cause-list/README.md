@@ -33,6 +33,8 @@ Design files live in `design/`. Issue **03** designs use `03-NN-…` order:
 | [03-05-mock-cross-station-cite-cold11-design.md](design/03-05-mock-cross-station-cite-cold11-design.md) | Cross-station Pack A |
 | [03-06-mock-open-spikes-icing-rusting-new-dates-design.md](design/03-06-mock-open-spikes-icing-rusting-new-dates-design.md) | Open spikes re-date |
 | [03-07-eng-packet-bound-seed-naming.md](design/03-07-eng-packet-bound-seed-naming.md) | Eng name scrub (no answer-cue ids) |
+| [04-01-rent-one-model-generate-call.md](design/04-01-rent-one-model-generate-call.md) | E1 rent generate |
+| [05-01-build-rank-packet-from-a-spike.md](design/05-01-build-rank-packet-from-a-spike.md) | E2 packet builder (draft) |
 
 Tech notes live in `tech-notes/`. Open follow-ups live in [`tech-debt/`](tech-debt/README.md).
 
