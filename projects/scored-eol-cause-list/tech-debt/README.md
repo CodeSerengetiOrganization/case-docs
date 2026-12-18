@@ -13,3 +13,4 @@ Decided learning stays in [tech-notes/](../tech-notes/).
 | 06 | [Candidate causes from plant experience](06-candidate-causes-from-plant-experience.md) | Open |
 | 07 | [Replace lab humidity stand-in with mes-api](07-replace-lab-humidity-stand-in-with-mes-api.md) | Open — after MES deferred humidity ticket |
 | 08 | [Plant id scrub for the model, remap for the UI](08-plant-id-scrub-for-model-remap-for-ui.md) | Open — Option B locked; not an E2 blocker |
+| 09 | [Hardcoded database credentials in `application.properties`](09-hardcoded-db-credentials-in-application-properties.md) | Open — not an E3 blocker |
