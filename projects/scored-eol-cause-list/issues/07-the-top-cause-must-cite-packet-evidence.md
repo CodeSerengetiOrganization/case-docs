@@ -38,9 +38,12 @@ Checked against `develop` after [PR #14](https://github.com/CodeSerengetiOrganiz
 
 | Leave | Where |
 |---|---|
-| CASE does not put pack rules in this packet. | [Issue 12](12-case-puts-pack-rules-in-the-rank-packet.md) |
+| CASE does not put pack rules in this packet. | [Issue 13](13-case-puts-pack-rules-in-the-rank-packet.md) |
+| CASE does not freeze the Matching Docs cite shape in the Task. | [Issue 08](08-the-model-returns-a-structured-rank-reply.md) |
+| CASE does not protect against reply shapes that differ from the live reply. This cut assumes that the reply shape is stable. A different shape can ship a fake id. See [note 14](../tech-notes/14-temporary-reply-shapes-that-pass-the-packet-evidence-check.md). | [Issue 08](08-the-model-returns-a-structured-rank-reply.md) |
+| CASE does not ask the model for a structured reply (JSON with a schema) in this cut. | [Issue 08](08-the-model-returns-a-structured-rank-reply.md) |
 | CASE does not fine-tune the vendor model in this cut. | This project does not start with a fine-tune. |
-| CASE drops a cause that is not on the allowlist. | [Issue 08](08-case-ranks-only-causes-on-the-allowlist.md) |
+| CASE drops a cause that is not on the allowlist. | [Issue 08](08-the-model-returns-a-structured-rank-reply.md) |
 | Solved case cite gather by fail family and by station. | E5 |
 | Operator screen. | E6 |
 | Java packet-evidence check on the lab path. | Later cut, if the lab path must ship checked text. |
@@ -72,4 +75,4 @@ Kai approves these checks before build.
 
 ## Done when
 
-Checks 1–5 pass on `develop`. This honesty check is why CASE converts the prototype. Then open issue 08 for the allowlist check, or open E5 for solved case cite gather, or open E6 for the operator screen.
+Checks 1–5 pass on `develop`. This honesty check is why CASE converts the prototype. Then open issue 08 for the structured reply and the allowlist check.

@@ -1,10 +1,10 @@
 # UI — close spike and enter `fixed_at`
 
-Issue (backend close): [11-case-closes-a-spike-from-confirmed-tries.md](../issues/11-case-closes-a-spike-from-confirmed-tries.md)  
+Issue (backend close): [12-case-closes-a-spike-from-confirmed-tries.md](../issues/12-case-closes-a-spike-from-confirmed-tries.md)  
 Table SoT: [03-01-solved-case-table-design.md](03-01-solved-case-table-design.md)  
 Rank UI (separate): [10-the-operator-ranks-a-spike-from-the-ui.md](../issues/10-the-operator-ranks-a-spike-from-the-ui.md)
 
-**Status:** Draft. Tracks the field-engineer screen for live close. Not a freeze of pixels. Backend close ownership stays in issue 11.
+**Status:** Draft. Tracks the field-engineer screen for live close. Not a freeze of pixels. Backend close ownership stays in issue 12.
 
 ## Problem
 
@@ -33,4 +33,4 @@ Field engineers fix the line, then **watch manufacturing results** for a while (
 ## Open choices
 
 - Same page as try-entry vs a dedicated “close” step after tries — pick before issue AC grows UI checks.
-- Whether issue 11 ships API-only first and this UI rides a later PR (still track the control here).
+- Whether issue 12 ships API-only first and this UI rides a later PR (still track the control here).

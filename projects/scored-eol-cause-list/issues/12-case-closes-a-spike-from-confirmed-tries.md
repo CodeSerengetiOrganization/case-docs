@@ -5,7 +5,7 @@
 **Depends on:** E0 foundation + `spike_try` port  
 **Split plan:** [note 22](../../../../project-vector/notes/casepath/22-temporary-eng-cut-split-from-prototype.md)  
 **Design:** [03-01-solved-case-table-design.md](../design/03-01-solved-case-table-design.md) § Close path  
-**UI:** [11-ui-close-spike-enter-fixed-at.md](../design/11-ui-close-spike-enter-fixed-at.md) (engineer enters `fixed_at`)
+**UI:** [12-ui-close-spike-enter-fixed-at.md](../design/12-ui-close-spike-enter-fixed-at.md) (engineer enters `fixed_at`)
 
 ## Proto lesson
 
@@ -28,7 +28,7 @@ Proto `SpikeTryService.recordTry` only saves the try row. It does **not** close 
 | Rank API | E3 |
 | Cite-or-drop gate | E4 |
 | Try-history diary / append-only retries on the same cause | Later split if audit or training needs it |
-| Close / `fixed_at` UI polish beyond the control in [11-ui](../design/11-ui-close-spike-enter-fixed-at.md) | Tracked in that UI draft; API can land first |
+| Close / `fixed_at` UI polish beyond the control in [12-ui](../design/12-ui-close-spike-enter-fixed-at.md) | Tracked in that UI draft; API can land first |
 
 ## Acceptance criteria
 

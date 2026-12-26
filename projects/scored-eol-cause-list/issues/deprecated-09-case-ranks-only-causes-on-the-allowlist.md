@@ -1,5 +1,7 @@
 # CASE ranks only causes on the allowlist
 
+**Deprecated on 2026-12-26.** [Issue 08](08-the-model-returns-a-structured-rank-reply.md) owns this check now. Do not build from this file.
+
 **Eng cut:** after E4  
 **AC approve:** Kai approves these AC before build.  
 **Depends on:** E4. After E4, CASE checks packet evidence on the rank reply.  
