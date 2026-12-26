@@ -1,6 +1,6 @@
 # Cross-station cite (Pack A) — open spike mock pack design
 
-Issue (eng): [03-bring-the-lookup-foundation-onto-develop-from-prototype.md](../issues/03-bring-the-lookup-foundation-onto-develop-from-prototype.md) · gather: [08](../issues/08-case-gathers-cites-by-fail-family-and-station.md) · pack story: [deprecated-03](../issues/deprecated-03-prepare-the-lookup-data-deprecated.md)  
+Issue (eng): [03-bring-the-lookup-foundation-onto-develop-from-prototype.md](../issues/03-bring-the-lookup-foundation-onto-develop-from-prototype.md) · gather: [11](../issues/11-case-gathers-cites-by-fail-family-and-station.md) · pack story: [deprecated-03](../issues/deprecated-03-prepare-the-lookup-data-deprecated.md)  
 **Plan notes:** [12](../../../notes/12-temporary-note-cross-station-cite-cold11-plan.md) · discrimination [11](../../../notes/11-temporary-note-discrimination-mock-plan.md) step **2**  
 **Plant physics / Pack A story:** [`101-seed-packs-for-false-alarm-patterns.md`](../../../../project-vector/notes/casepath/101-seed-packs-for-false-alarm-patterns.md)  
 **Naming on eng seeds:** [03-07](03-07-eng-packet-bound-seed-naming.md)  

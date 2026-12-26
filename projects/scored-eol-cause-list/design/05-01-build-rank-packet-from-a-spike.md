@@ -198,7 +198,7 @@ Extra checks can run in CI. They are not part of the minimum set. Examples: empt
 | `LlmClient.generate` / live Gemini | E1 already owns rent; E3 wires rank |
 | Rank HTTP / lab `rank-from-spike` | E3 |
 | Cite-or-drop after generate (cite id in this packet + allowlist; not Reason quality) | E4 · [tech note 07](../tech-notes/07-cite-or-drop-model-reply.md) |
-| Fail-family / cross-station gather (not product-only dump; not this-rack-only) | E5 · [issue 08](../issues/08-case-gathers-cites-by-fail-family-and-station.md) |
+| Fail-family / cross-station gather (not product-only dump; not this-rack-only) | E5 · [issue 11](../issues/11-case-gathers-cites-by-fail-family-and-station.md) |
 | UI | E6 |
 | Remove golden mock packet file | Later ticket |
 | Replace humidity stand-in with mes-api | [tech debt 07](../tech-debt/07-replace-lab-humidity-stand-in-with-mes-api.md) |
